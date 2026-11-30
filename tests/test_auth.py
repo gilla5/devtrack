@@ -19,6 +19,6 @@ def test_wrong_password_rejected(client, signup):
 
 
 def test_private_pages_require_login(client):
-    for url in ("/", "/applications/", "/applications/new"):
+    for url in ("/", "/applications/", "/applications/new", "/applications/export.csv"):
         r = client.get(url)
         assert r.status_code == 302 and "/login" in r.headers["Location"]

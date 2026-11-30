@@ -28,6 +28,7 @@ DevTrack is a web-based job application tracker built with Flask. Users can crea
 - Filter applications by status
 - Sort applications by date or company
 - Paginate application lists
+- Export the current search and status filter as a CSV report
 - Dashboard with:
   - Total applications
   - Applied count
@@ -139,7 +140,7 @@ Potential future improvements include:
 - Application reminders and email notifications
 - Resume and cover letter tracking
 - Interview notes and preparation checklists
-- Additional dashboard charts and exportable reports
+- Additional dashboard charts and richer report formats
 - Flask-Migrate database migrations
 - Production deployment configuration
 

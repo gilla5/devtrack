@@ -1,4 +1,7 @@
-from flask import Blueprint, flash, redirect, render_template, request, url_for
+import csv
+import io
+
+from flask import Blueprint, Response, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 
 from app.extensions import db
@@ -19,9 +22,7 @@ def get_owned(app_id):
     return db.first_or_404(db.select(Application).filter_by(id=app_id, user_id=current_user.id))
 
 
-@bp.get("/")
-@login_required
-def list_():
+def filtered_query():
     status = request.args.get("status", "")
     q = request.args.get("q", "").strip()
     sort = request.args.get("sort", "newest")
@@ -31,10 +32,48 @@ def list_():
     if q:
         stmt = stmt.where(Application.company.ilike(f"%{q}%"))
     stmt = stmt.order_by(SORTS.get(sort, SORTS["newest"]), Application.id.desc())
+    return stmt, status, q, sort
+
+
+@bp.get("/")
+@login_required
+def list_():
+    stmt, status, q, sort = filtered_query()
     page = db.paginate(stmt, page=request.args.get("page", 1, type=int), per_page=10, error_out=False)
     args = {k: v for k, v in request.args.items() if k != "page"}
     return render_template("applications/list.html", page=page, args=args,
-                           statuses=STATUSES, status=status, q=q, sort=sort)
+                           statuses=STATUSES, status=status, q=q, sort=sort,
+                           export_url=url_for("applications.export_csv", q=q, status=status, sort=sort))
+
+
+@bp.get("/export.csv")
+@login_required
+def export_csv():
+    stmt, _, _, _ = filtered_query()
+    applications = db.session.scalars(stmt).all()
+    output = io.StringIO(newline="")
+    writer = csv.writer(output)
+    columns = (
+        ("Company", "company"), ("Role", "role"), ("Status", "status"),
+        ("Date applied", "date_applied"), ("Salary min", "salary_min"),
+        ("Salary max", "salary_max"), ("Job URL", "job_url"),
+        ("Next follow-up", "next_followup"), ("Notes", "notes"),
+    )
+    writer.writerow([header for header, _ in columns])
+    for application in applications:
+        row = []
+        for _, attribute in columns:
+            value = getattr(application, attribute)
+            if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@", "\t", "\r")):
+                value = "'" + value
+            row.append(value if value is not None else "")
+        writer.writerow(row)
+
+    return Response(
+        output.getvalue(),
+        mimetype="text/csv",
+        headers={"Content-Disposition": "attachment; filename=devtrack-applications.csv"},
+    )
 
 
 @bp.route("/new", methods=["GET", "POST"])
