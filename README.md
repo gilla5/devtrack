@@ -144,6 +144,14 @@ Potential future improvements include:
 - Flask-Migrate database migrations
 - Production deployment configuration
 
+
+## Documents
+- [User Manual (PDF)](https://github.com/user-attachments/files/35925630/software-design.pdf)
+- [Software Design (PDF)](https://github.com/user-attachments/files/35925641/software-design.pdf)
+- [Architecture/Design Document (PDF)](https://github.com/user-attachments/files/35925646/architecture.pdf)
+
+## Links
+- [GitHub repository](https://github.com/gilla5/devtrack)
 ## License
 
 This project is being developed as an individual project. Add a license here if the repository will be distributed publicly.
