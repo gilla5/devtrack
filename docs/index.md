@@ -15,8 +15,9 @@ DevTrack lets you log applications, update their status, and see a dashboard.
 - Summary dashboard
 
 ## Documents
-- [User Manual (PDF)](user-manual.pdf)
-- [Architecture/Design Document (PDF)](architecture.pdf)
+- [User Manual (PDF)](https://github.com/user-attachments/files/35925630/software-design.pdf)
+- [Software Design (PDF)](https://github.com/user-attachments/files/35925641/software-design.pdf)
+- [Architecture/Design Document (PDF)](https://github.com/user-attachments/files/35925646/architecture.pdf)
 
 ## Links
 - [GitHub repository](https://github.com/gilla5/devtrack)
